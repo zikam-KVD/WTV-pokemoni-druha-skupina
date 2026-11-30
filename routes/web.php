@@ -6,6 +6,16 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', [PageController::class, "showIndex"])->name('index');
 
 Route::get('/page/{stringPage}', [PageController::class, "showPage"])->name('zobraz-video');
+
+Route::get(
+    "/pokemons", 
+    [PageController::class, "showPokemons"]
+)->name("ukaz-pokemony");
+
+Route::get(
+    "/pokemon/{id}", 
+    [PageController::class, "showPokemon"]
+)->name("ukaz-pokemona");
  
 
 Route::middleware([

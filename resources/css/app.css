@@ -5,3 +5,14 @@
 [x-cloak] {
     display: none;
 }
+
+.pokemons-wrapper {
+    max-width: 1200px;
+    padding-top: 2rem;
+    margin: auto;
+}
+
+.pokemons-wrapper .grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+}
