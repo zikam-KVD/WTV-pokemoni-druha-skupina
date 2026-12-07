@@ -37,6 +37,25 @@ class PageController extends Controller
         return View("prehledPokemonu", ["pokemony" => $pokemons]);            
     }
 
+    //Zobrazeni pokemonu adminovi
+    public function showPokemonsToAdmin(): View
+    {
+        $pokemony = Pokemon::all();
+
+        return View("admin/prehledPokemonu", compact("pokemony"));               
+    }
+
+    public function showDetailPokemonToAdmin(int $id): View
+    {
+        $pokemon = Pokemon::where('id', $id)->first();  
+        
+        if(null == $pokemon) {
+            abort(404);
+        }
+
+        return View('admin.detailPokemona', compact("pokemon"));
+    }
+
     public function showPokemon(int $id): View
     {
         $pokemon = Pokemon::find($id); 

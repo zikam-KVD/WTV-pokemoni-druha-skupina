@@ -23,7 +23,14 @@ Route::middleware([
     config('jetstream.auth_session'),
     'verified',
 ])->group(function () {
+
     Route::get('/dashboard', function () {
         return view('dashboard');
     })->name('dashboard');
+
+    //prehled pokemonu v "tabulce"
+    Route::get('/admin/pokemons', [PageController::class, 'showPokemonsToAdmin'])->name('admin.pokemoni');
+    //detail pokemona pro editaci
+    Route::get('/admin/pokemon/{id}', [PageController::class, 'showDetailPokemonToAdmin'])->name('detail-pokemona');
+
 });
